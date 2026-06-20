@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#c56a2a">
+    <title>8 Crore Naam Jap Mission</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Naam Jap Counter</p>
+          <h1>8 Crore Naam Jap Mission</h1>
+          <p class="tagline">One tap. One Naam. One step closer to 8 Crore.</p>
+        </div>
+        <div class="hero__progress" aria-label="Overall progress">
+          <div class="hero__progress-line">
+            <span id="overallPercentText">0%</span>
+            <span>8 Crore target</span>
+          </div>
+          <div class="progress-track">
+            <div id="overallProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="counter-grid" aria-label="Main counter">
+          <article class="counter-card">
+            <div class="counter-card__top">
+              <p>Total Completed</p>
+              <span id="targetBadge">Target: 8 Crore / 80,000,000</span>
+            </div>
+            <div id="totalReadable" class="total-readable">0</div>
+            <div id="totalExact" class="total-exact">0 Naam Jap</div>
+            <button id="tapButton" class="tap-button" type="button" aria-label="Add one Naam Jap">
+              +1 Naam Jap
+            </button>
+            <div class="manual-add" aria-label="Manual entry">
+              <input id="manualInput" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter count, e.g. 108">
+              <button id="manualAddButton" type="button">Add Manually</button>
+            </div>
+            <p id="feedbackText" class="feedback" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="quote-card">
+            <p class="section-kicker">Today</p>
+            <h2 id="todayCount">0</h2>
+            <p id="currentDateText">Today</p>
+            <div class="progress-track">
+              <div id="dailyProgressBar" class="progress-fill progress-fill--green"></div>
+            </div>
+            <p id="dailyProgressText">0% of daily goal</p>
+            <blockquote id="quoteText">One Naam at a time. One step closer to your mission.</blockquote>
+          </article>
+        </section>
+
+        <section class="dashboard" aria-label="Dashboard cards">
+          <article class="stat-card">
+            <span>Total Completed</span>
+            <strong id="cardTotal">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Remaining</span>
+            <strong id="cardRemaining">8 Crore</strong>
+          </article>
+          <article class="stat-card">
+            <span>Current Phase</span>
+            <strong id="cardPhase">Foundation</strong>
+          </article>
+          <article class="stat-card">
+            <span>Next Milestone</span>
+            <strong id="cardMilestone">1 Lakh</strong>
+          </article>
+          <article class="stat-card">
+            <span>Today Count</span>
+            <strong id="cardToday">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Daily Goal</span>
+            <strong id="cardDailyGoal">1,008</strong>
+          </article>
+          <article class="stat-card">
+            <span>Overall Progress</span>
+            <strong id="cardOverall">0%</strong>
+          </article>
+          <article class="stat-card">
+            <span>Current Streak</span>
+            <strong id="cardStreak">0 days</strong>
+          </article>
+          <article class="stat-card">
+            <span>Best Day</span>
+            <strong id="cardBestDay">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Last Updated</span>
+            <strong id="cardUpdated">Never</strong>
+          </article>
+        </section>
+
+        <section class="two-column">
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="section-kicker">Phase Progress</p>
+                <h2 id="phaseName">Foundation</h2>
+              </div>
+              <span id="phaseRange">0 to 50 Lakh</span>
+            </div>
+            <p id="phasePurpose">Build consistency and discipline</p>
+            <div class="progress-track">
+              <div id="phaseProgressBar" class="progress-fill progress-fill--blue"></div>
+            </div>
+            <p id="phaseProgressText">0% of this phase</p>
+            <div class="milestone-box">
+              <span>Next milestone</span>
+              <strong id="nextMilestoneDetail">1 Lakh / 100,000</strong>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="section-kicker">Daily Progress</p>
+                <h2 id="dailyGoalTitle">Daily Goal</h2>
+              </div>
+              <span id="yesterdayCount">Yesterday: 0</span>
+            </div>
+            <label class="field-label" for="dailyGoalInput">Set daily goal</label>
+            <div class="settings-row">
+              <input id="dailyGoalInput" type="number" min="1" step="1" inputmode="numeric">
+              <button id="saveDailyGoalButton" type="button">Save Goal</button>
+            </div>
+            <p id="dailySummary">0 Naam Jap today</p>
+          </article>
+        </section>
+
+        <section class="two-column two-column--bottom">
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="section-kicker">Naam Jap History</p>
+                <h2>Daily Records</h2>
+              </div>
+              <button id="clearHistoryButton" class="ghost-button" type="button">Clear History</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <p class="section-kicker">Settings</p>
+                <h2>Backup and Controls</h2>
+              </div>
+            </div>
+            <div class="settings-list">
+              <button id="notificationButton" type="button">Enable Notifications</button>
+              <label class="toggle-row">
+                <input id="hapticsToggle" type="checkbox">
+                <span>Sound and vibration feedback</span>
+              </label>
+              <button id="exportButton" type="button">Export Backup</button>
+              <label class="file-button">
+                Import Backup
+                <input id="importInput" type="file" accept="application/json">
+              </label>
+              <details class="advanced-settings">
+                <summary>Edit Total Count</summary>
+                <label class="field-label" for="editTotalInput">New total count</label>
+                <div class="settings-row">
+                  <input id="editTotalInput" type="number" min="0" step="1" inputmode="numeric">
+                  <button id="saveTotalButton" type="button">Update Total</button>
+                </div>
+              </details>
+              <button id="resetButton" class="danger-button" type="button">Reset Counter</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" hidden>
+      <p id="toastMessage"></p>
+      <button id="toastButton" type="button">Continue Jap</button>
+    </div>
+
+    <dialog id="celebrationModal" class="modal">
+      <div class="confetti" aria-hidden="true"></div>
+      <p class="section-kicker">Milestone Completed</p>
+      <h2 id="modalTitle">Congratulations</h2>
+      <p id="modalMessage">You completed a powerful milestone in your Naam Jap journey.</p>
+      <div id="modalSummary" class="modal-summary"></div>
+      <button id="modalCloseButton" type="button">Continue Jap</button>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
